@@ -1,0 +1,396 @@
+/* extra.css — подключается ПОСЛЕ App.css и переопределяет/дополняет его */
+
+html {
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* читаемость: исходные 8–9px были слишком мелкими */
+.eyebrow {
+  font-size: 11px;
+}
+
+.brand-sub {
+  font-size: 9px;
+}
+
+.hero-bottom,
+.image-caption,
+.story-photo-caption,
+.gallery-item span,
+.footer-label,
+.detail-block>span,
+.reservation-form label,
+.menu-card-category,
+.footer-bottom {
+  font-size: 10px;
+}
+
+.form-disclaimer,
+.menu-note {
+  font-size: 11px;
+}
+
+.menu-card-content>p,
+.home-dish>p,
+.value p {
+  font-size: 13px;
+}
+
+.intro-right p,
+.featured-copy p,
+.story-copy p {
+  font-size: 15px;
+}
+
+.hero-content>p {
+  font-size: 15px;
+  max-width: 520px;
+}
+
+/* sticky-шапка со стеклом */
+.header {
+  position: sticky;
+  top: 0;
+  transition: height .3s, box-shadow .3s, background .3s;
+}
+
+.header.scrolled {
+  height: 72px;
+  background: rgba(243, 239, 230, .88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.nav {
+  gap: 30px;
+}
+
+/* переключатель языка */
+.lang {
+  display: flex;
+  border: 1px solid var(--line);
+}
+
+.lang button {
+  background: transparent;
+  border: 0;
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background .25s, color .25s;
+}
+
+.lang button+button {
+  border-left: 1px solid var(--line);
+}
+
+.lang button:hover {
+  color: var(--ink);
+}
+
+.lang button.on {
+  background: var(--olive);
+  color: var(--bg);
+}
+
+/* статус «открыто сейчас» */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 26px;
+  padding: 8px 14px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, .12);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, .25);
+}
+
+.status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c9776b;
+}
+
+.status.is-open i {
+  background: #8fd18f;
+  box-shadow: 0 0 0 0 #8fd18f;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* появление при прокрутке */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal.d1 {
+  transition-delay: .12s;
+}
+
+.reveal.d2 {
+  transition-delay: .24s;
+}
+
+/* меню: теги и фильтр */
+.veg-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: -15px 0 40px;
+  font-size: 12px;
+  color: #6f6d63;
+  cursor: pointer;
+}
+
+.veg-toggle input {
+  accent-color: var(--olive);
+  width: 16px;
+  height: 16px;
+}
+
+.menu-card-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 20px;
+}
+
+.menu-card-foot .menu-card-category {
+  margin: 0;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 4px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--olive);
+}
+
+.menu-card {
+  overflow: hidden;
+}
+
+.menu-card>img {
+  transition: transform .6s;
+}
+
+.menu-card:hover>img {
+  transform: scale(1.04);
+}
+
+.menu-card {
+  position: relative;
+}
+
+.menu-card-content {
+  position: relative;
+  background: var(--paper);
+}
+
+/* галерея — теперь кнопки */
+.gallery-item {
+  border: 0;
+  padding: 0;
+  cursor: zoom-in;
+  display: block;
+  text-align: left;
+  font: inherit;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 17, 12, .94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 70px;
+  animation: fade .25s ease;
+}
+
+.lightbox>img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.lb-close,
+.lb-nav {
+  position: absolute;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .3);
+  color: white;
+  width: 48px;
+  height: 48px;
+  font-size: 18px;
+  transition: background .25s;
+}
+
+.lb-close:hover,
+.lb-nav:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.lb-close {
+  top: 20px;
+  right: 20px;
+}
+
+.lb-nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lb-nav.prev {
+  left: 15px;
+}
+
+.lb-nav.next {
+  right: 15px;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* резервация */
+.reservation-form input:focus,
+.reservation-form select:focus,
+.reservation-form textarea:focus {
+  box-shadow: 0 0 0 3px rgba(189, 128, 87, .18);
+}
+
+.reservation-success .summary {
+  font-family: "Italiana", serif;
+  font-size: 20px;
+  color: var(--ink);
+  margin-bottom: 30px;
+}
+
+.reservation-details a:hover {
+  color: var(--orange);
+}
+
+/* кнопка «наверх» */
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 30;
+  width: 46px;
+  height: 46px;
+  background: var(--olive);
+  color: var(--bg);
+  border: 0;
+  font-size: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: all .3s;
+}
+
+.to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.to-top:hover {
+  background: var(--orange);
+}
+
+/* заметка: в исходном App.css была опечатка color: var(--ink;) */
+.mobile-toggle {
+  color: var(--ink);
+}
+
+@media (max-width: 1000px) {
+  .nav {
+    gap: 16px;
+  }
+
+  .nav-reserve {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header.scrolled {
+    height: 68px;
+  }
+
+  .nav {
+    max-height: calc(100vh - 78px);
+    overflow-y: auto;
+  }
+
+  .lang {
+    align-self: flex-start;
+  }
+
+  .lang button {
+    padding: 10px 16px;
+  }
+
+  .lightbox {
+    padding: 70px 12px;
+  }
+
+  .lb-nav {
+    top: auto;
+    bottom: 14px;
+    transform: none;
+  }
+
+  .lb-nav.prev {
+    left: calc(50% - 56px);
+  }
+
+  .lb-nav.next {
+    right: calc(50% - 56px);
+  }
+
+  .to-top {
+    right: 14px;
+    bottom: 14px;
+  }
+}
