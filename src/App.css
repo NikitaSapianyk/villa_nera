@@ -315,7 +315,7 @@ h1 i, h2 i { font-weight: 400; color: var(--orange); }
 @media(max-width: 700px) {
   .header { height: 78px; padding: 0 6%; }
   .brand-main { font-size: 23px; }
-  .mobile-toggle { display: block; border: none; background: transparent; font-size: 23px; color: var(--ink;); }
+  .mobile-toggle { display: block; border: none; background: transparent; font-size: 23px; color: var(--ink); }
   .nav {
     display: none; position: absolute; top: 78px; left: 0; right: 0;
     background: var(--bg); padding: 30px 7% 35px; flex-direction: column;
