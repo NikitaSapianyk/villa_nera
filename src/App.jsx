@@ -475,7 +475,7 @@ function NotFound() {
 export default function App() {
   return (
     <LangProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <ScrollEffects />
         <Header />
         <Routes>
